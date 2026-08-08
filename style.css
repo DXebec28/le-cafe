@@ -1,0 +1,162 @@
+:root {
+    --background-color: #141816;
+    --surface-color: #222823;
+    --header-color: #0d110f;
+
+    --heading-color: #d7b56d;
+    --text-color: #f5f1e8;
+    --muted-text-color: #c5bfb4;
+
+    --primary-color: #8f2f3f;
+    --primary-hover-color: #a93a4e;
+    --border-color: #414a43;
+    --focus-color: #68c3b2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.5;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px; 
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    width: 100%;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    flex: 1;
+}
+
+section {
+    margin-top: 32px;
+}
+
+img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.menu-grid {
+    display: grid;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.menu-grid > li {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-grid h3 {
+    margin-top: 0;
+    color: var(--heading-color);
+}
+
+.menu-grid p {
+    color: var(--muted-text-color);
+    margin-bottom: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: var(--surface-color);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+label {
+    font-weight: bold;
+    color: var(--heading-color);
+}
+
+input, button {
+    padding: 12px;
+    font: inherit;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+button:hover {
+    background-color: var(--primary-hover-color);
+}
+
+button:active {
+    background-color: var(--primary-color);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 3rem;
+    }
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+footer {
+    background-color: var(--header-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
