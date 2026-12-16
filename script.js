@@ -1,4 +1,4 @@
-const addButtons = document.querySelectorAll(".add-to-cart");
+const addButtons = Array.from(document.querySelectorAll(".add-to-cart"));
 const cartItems = document.getElementById("cart-items");
 const cartCount = document.getElementById("cart-count");
 const cartStatus = document.getElementById("cart-status");
@@ -10,7 +10,48 @@ const customerName = document.getElementById("customer-name");
 const orderMessage = document.getElementById("order-message");
 const submitButton = document.getElementById("submit-order");
 
+const storageKey = "le-cafe-cart";
 let cart = [];
+
+// Save the cart
+function saveCart() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(cart));
+    } catch (error) {
+        console.warn("Could not save cart.", error);
+    }
+}
+
+// Load the saved cart
+function loadCart() {
+    try {
+        const savedCart = JSON.parse(localStorage.getItem(storageKey));
+
+        if (!Array.isArray(savedCart)) {
+            return;
+        }
+
+        savedCart.forEach(function(item) {
+            if (!item || !Number.isSafeInteger(item.quantity) || item.quantity < 1) {
+                return;
+            }
+
+            const product = addButtons.find(function(button) {
+                return button.dataset.name === item.name;
+            });
+
+            if (product) {
+                cart.push({
+                    name: product.dataset.name,
+                    price: Number(product.dataset.price),
+                    quantity: item.quantity
+                });
+            }
+        });
+    } catch (error) {
+        console.warn("Could not load cart.", error);
+    }
+}
 
 // Format prices in Japanese yen
 function formatPrice(price) {
@@ -36,7 +77,7 @@ function addToCart(name, price) {
     renderCart();
 }
 
-// Change the quantity of a product
+// Change the quantity
 function changeQuantity(item, amount) {
     item.quantity += amount;
 
@@ -47,7 +88,7 @@ function changeQuantity(item, amount) {
     }
 }
 
-// Remove an item from the cart
+// Remove an item
 function removeItem(item) {
     const index = cart.indexOf(item);
 
@@ -58,7 +99,7 @@ function removeItem(item) {
     renderCart();
 }
 
-// Calculate the total price
+// Calculate the total
 function calculateTotal() {
     let total = 0;
 
@@ -69,7 +110,7 @@ function calculateTotal() {
     return total;
 }
 
-// Create a button for the cart controls
+// Create cart control buttons
 function createButton(text, label, action) {
     const button = document.createElement("button");
 
@@ -81,7 +122,7 @@ function createButton(text, label, action) {
     return button;
 }
 
-// Display the current cart
+// Display the cart
 function renderCart() {
     cartItems.innerHTML = "";
     orderMessage.textContent = "";
@@ -166,12 +207,17 @@ function renderCart() {
         clearButton.disabled = true;
     } else {
         emptyCart.hidden = true;
+
+        const itemLabel = itemCount === 1 ? " item" : " items";
+
         cartStatus.textContent =
-            itemCount + " item(s) in cart · " + formatPrice(total);
+            itemCount + itemLabel + " in cart · " + formatPrice(total);
 
         submitButton.disabled = false;
         clearButton.disabled = false;
     }
+
+    saveCart();
 }
 
 // Add products from the menu
@@ -186,7 +232,7 @@ addButtons.forEach(function(button) {
     button.disabled = false;
 });
 
-// Clear all products
+// Clear the cart
 clearButton.addEventListener("click", function() {
     cart = [];
     renderCart();
@@ -220,4 +266,6 @@ orderForm.addEventListener("submit", function(event) {
         formatPrice(total) + ". No real order has been placed.";
 });
 
+// Load the cart when the page opens
+loadCart();
 renderCart();
