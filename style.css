@@ -1,31 +1,19 @@
-/* ========================================
-   LE CAFÉ
-   Developed by Phyo Hein Kyaw (Kai)
-   ======================================== */
-
-
-/* ==================== VARIABLES ==================== */
+/* Le Café - Phyo Hein Kyaw (Kai) */
 
 :root {
     --bg: #141816;
     --surface: #222823;
-
     --text: #f5f1e8;
     --muted: #c5bfb4;
-
     --gold: #d7b56d;
-
     --primary: #8f2f3f;
     --primary-hover: #a93a4e;
-
     --border: #414a43;
     --focus: #68c3b2;
-
     --radius: 14px;
 }
 
-
-/* ==================== RESET ==================== */
+/* Basic styles */
 
 * {
     box-sizing: border-box;
@@ -38,20 +26,14 @@ html {
 
 body {
     margin: 0;
-
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
-
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.65;
 }
 
-h1,
-h2,
-h3,
-p,
-figure {
+h1, h2, h3, p, figure {
     margin: 0;
 }
 
@@ -66,9 +48,7 @@ img {
     height: auto;
 }
 
-button,
-input,
-select {
+button, input, select {
     font: inherit;
 }
 
@@ -77,12 +57,9 @@ select {
     outline-offset: 4px;
 }
 
+/* Typography */
 
-/* ==================== TYPOGRAPHY ==================== */
-
-h1,
-h2,
-.logo {
+h1, h2, .logo {
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 500;
 }
@@ -114,27 +91,23 @@ h3 {
 
 .eyebrow {
     margin-bottom: 14px;
-
     color: var(--gold);
-
     font-size: 0.75rem;
-    font-weight: 700;
-
+    font-weight: bold;
     letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
-
-/* ==================== COMMON LAYOUT ==================== */
+/* Shared layout */
 
 .container {
-    width: min(1120px, calc(100% - 48px));
-    margin-inline: auto;
+    width: calc(100% - 48px);
+    max-width: 1120px;
+    margin: 0 auto;
 }
 
 .section {
-    padding-block: 72px;
-
+    padding: 72px 0;
     border-top: 1px solid var(--border);
 }
 
@@ -143,12 +116,10 @@ h3 {
     margin-bottom: 30px;
 }
 
-
-/* ==================== HEADER ==================== */
+/* Header and navigation */
 
 .header {
-    background: #101410;
-
+    background-color: #101410;
     border-bottom: 1px solid var(--border);
 }
 
@@ -156,13 +127,9 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
-    padding-block: 19px;
+    padding: 19px 0;
 }
-
-
-/* ==================== LOGO ==================== */
 
 .logo {
     font-size: 1.9rem;
@@ -173,18 +140,12 @@ h3 {
     color: var(--gold);
 }
 
-
-/* ==================== NAVIGATION ==================== */
-
 .nav-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 22px;
-
     color: var(--muted);
-
     font-size: 0.95rem;
 }
 
@@ -198,7 +159,6 @@ h3 {
 
 .nav-order {
     padding: 8px 14px;
-
     border: 1px solid var(--border);
     border-radius: 8px;
 }
@@ -207,95 +167,33 @@ h3 {
     border-color: var(--gold);
 }
 
-
-/* ==================== HERO SECTION ==================== */
+/* Hero section */
 
 .hero {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
     align-items: center;
-
     gap: clamp(24px, 5vw, 72px);
-
-    padding-block: 72px;
+    padding: 72px 0;
 }
 
 .intro {
     max-width: 480px;
-
     margin-top: 24px;
-
     color: var(--muted);
-
     font-size: 1.1rem;
 }
 
 .actions {
     display: flex;
     flex-wrap: wrap;
-
     gap: 12px;
-
-    margin-block: 28px 18px;
+    margin: 28px 0 18px;
 }
-
-
-/* ==================== BUTTONS ==================== */
-
-.button {
-    display: inline-flex;
-
-    justify-content: center;
-    align-items: center;
-
-    padding: 12px 20px;
-
-    background: var(--primary);
-    color: #ffffff;
-
-    border: 1px solid transparent;
-    border-radius: 8px;
-
-    font-weight: 600;
-    text-align: center;
-
-    cursor: pointer;
-
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
-}
-
-.button:hover {
-    background: var(--primary-hover);
-}
-
-.button.outline {
-    background: transparent;
-
-    border-color: var(--gold);
-
-    color: var(--gold);
-}
-
-.button.outline:hover {
-    background: var(--surface);
-}
-
-.button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
-
-/* ==================== HERO IMAGE ==================== */
 
 .hero-photo {
     overflow: hidden;
-
-    background: var(--surface);
-
+    background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
@@ -307,52 +205,69 @@ h3 {
 
 .hero-photo figcaption {
     padding: 12px 18px;
-
     color: var(--muted);
-
     font-size: 0.85rem;
 }
 
+/* Buttons */
 
-/* ==================== MENU SECTION ==================== */
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: var(--primary);
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover {
+    background-color: var(--primary-hover);
+}
+
+.button.outline {
+    background-color: transparent;
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.button.outline:hover {
+    background-color: var(--surface);
+}
+
+.button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Menu cards */
 
 .menu-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
-
-
-/* ==================== MENU CARDS ==================== */
 
 .menu-card {
     display: flex;
     flex-direction: column;
-
     gap: 12px;
-
     min-width: 0;
     padding: 28px;
-
-    background: var(--surface);
-
+    background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-
-    transition:
-        border-color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .menu-card:hover {
     border-color: var(--gold);
-
     transform: translateY(-4px);
-
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
@@ -362,41 +277,29 @@ h3 {
 
 .menu-card .category {
     color: var(--gold);
-
     font-size: 0.75rem;
-
     letter-spacing: 0.11em;
     text-transform: uppercase;
 }
 
-
-/* ==================== MENU PRICES ==================== */
-
 .card-bottom {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
-
     gap: 12px;
-
     margin-top: auto;
     padding-top: 15px;
-
     border-top: 1px solid var(--border);
 }
 
 .card-bottom strong {
     font-size: 1.3rem;
-
     color: var(--gold);
 }
 
 .select-link {
     padding: 6px;
-
     color: var(--gold);
-
     font-size: 0.92rem;
     font-weight: 600;
 }
@@ -405,86 +308,58 @@ h3 {
     text-decoration: underline;
 }
 
+/* About and order layout */
 
-/* ==================== ABOUT SECTION ==================== */
-
-.story {
+.story,
+.order-layout {
     display: grid;
-
     grid-template-columns: 1fr 1fr;
     align-items: start;
-
     gap: 48px;
 }
 
 .story > p {
     color: var(--muted);
-
     font-size: 1.06rem;
     line-height: 1.8;
-}
-
-
-/* ==================== ORDER SECTION ==================== */
-
-.order-layout {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-
-    gap: 48px;
 }
 
 .order-layout h2 {
     margin-bottom: 18px;
 }
 
-
-/* ==================== ORDER INSTRUCTIONS ==================== */
-
 .steps {
     padding-left: 22px;
     margin: 24px 0;
-
     color: var(--muted);
 }
 
 .steps li {
-    padding-block: 4px;
+    padding: 4px 0;
 }
 
 .steps li::marker {
     color: var(--gold);
-
     font-weight: bold;
 }
 
 .notice {
     padding: 15px 18px;
-
-    background: var(--surface);
+    background-color: var(--surface);
     color: var(--muted);
-
     border-left: 3px solid var(--gold);
-
     font-size: 0.9rem;
 }
 
-
-/* ==================== ORDER FORM ==================== */
+/* Order form */
 
 .order-form {
     display: flex;
     flex-direction: column;
-
     gap: 10px;
-
     min-width: 0;
     padding: 28px;
-
-    background: var(--surface);
-
+    background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
@@ -498,14 +373,10 @@ h3 {
 .order-form select {
     width: 100%;
     min-width: 0;
-
     padding: 12px;
-
     margin-bottom: 10px;
-
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
-
     border: 1px solid var(--border);
     border-radius: 8px;
 }
@@ -523,67 +394,50 @@ h3 {
     border-color: var(--gold);
 }
 
-
-/* ==================== TOTAL PRICE ==================== */
+/* Order total and confirmation */
 
 .order-total {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
-
     gap: 12px;
-
-    padding-block: 14px;
-
+    padding: 14px 0;
     border-top: 1px solid var(--border);
 }
 
 .order-total output {
     color: var(--gold);
-
     font-size: 1.6rem;
-    font-weight: 700;
+    font-weight: bold;
 }
-
-
-/* ==================== ORDER CONFIRMATION ==================== */
 
 .order-message {
     color: var(--focus);
-
     overflow-wrap: anywhere;
 }
 
+/* Show the message box only when it contains text */
 .order-message:not(:empty) {
     padding: 14px;
-
-    background: var(--bg);
-
+    background-color: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
 }
 
-
-/* ==================== FOOTER ==================== */
+/* Footer */
 
 .footer {
-    padding-block: 30px;
-
-    background: #101410;
-
+    padding: 30px 0;
+    background-color: #101410;
     border-top: 1px solid var(--border);
 }
 
 .footer-content {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 20px;
-
     font-size: 0.9rem;
 }
 
@@ -595,53 +449,40 @@ h3 {
     text-decoration: underline;
 }
 
-
-/* ========================================
-   RESPONSIVE DESIGN
-   ======================================== */
-
-
-/* ==================== TABLET ==================== */
+/* Tablet layout */
 
 @media (max-width: 760px) {
-
     .hero,
     .story,
     .order-layout {
         grid-template-columns: 1fr;
-
         gap: 28px;
     }
 
     .hero,
     .section {
-        padding-block: 48px;
+        padding: 48px 0;
     }
 
     .hero-photo img {
         aspect-ratio: 16 / 10;
     }
-
 }
 
-
-/* ==================== MOBILE ==================== */
+/* Mobile layout */
 
 @media (max-width: 480px) {
-
     .container {
         width: calc(100% - 32px);
     }
 
     .navbar {
         flex-direction: column;
-
         gap: 10px;
     }
 
     .nav-links {
         justify-content: center;
-
         gap: 12px;
     }
 
@@ -662,14 +503,11 @@ h3 {
         flex-direction: column;
         align-items: flex-start;
     }
-
 }
 
-
-/* ==================== ACCESSIBILITY ==================== */
+/* Respect the visitor's motion preferences */
 
 @media (prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }
@@ -684,5 +522,4 @@ h3 {
     .menu-card:hover {
         transform: none;
     }
-
 }
