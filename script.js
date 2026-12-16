@@ -122,8 +122,32 @@ function createButton(text, label, action) {
     return button;
 }
 
+// Restore keyboard focus after updating the cart
+function restoreCartFocus(label) {
+    const buttons = Array.from(cartItems.querySelectorAll("button"));
+
+    const sameButton = buttons.find(function(button) {
+        return button.getAttribute("aria-label") === label;
+    });
+
+    if (sameButton) {
+        sameButton.focus();
+    } else if (buttons.length > 0) {
+        buttons[0].focus();
+    } else {
+        addButtons[0].focus();
+    }
+}
+
 // Display the cart
 function renderCart() {
+    const activeButton = document.activeElement;
+    let focusLabel = null;
+
+    if (cartItems.contains(activeButton)) {
+        focusLabel = activeButton.getAttribute("aria-label");
+    }
+
     cartItems.innerHTML = "";
     orderMessage.textContent = "";
 
@@ -218,6 +242,10 @@ function renderCart() {
     }
 
     saveCart();
+
+    if (focusLabel !== null) {
+        restoreCartFocus(focusLabel);
+    }
 }
 
 // Add products from the menu
@@ -236,6 +264,7 @@ addButtons.forEach(function(button) {
 clearButton.addEventListener("click", function() {
     cart = [];
     renderCart();
+    addButtons[0].focus();
 });
 
 customerName.addEventListener("input", function() {
