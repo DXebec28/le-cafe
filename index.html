@@ -20,7 +20,9 @@
             <div class="nav-links">
                 <a href="#menu">Menu</a>
                 <a href="#about">Our Story</a>
-                <a href="#order" class="nav-order">Try an Order</a>
+                <a href="#order" class="nav-order">
+                    Cart (<span id="cart-count">0</span>)
+                </a>
             </div>
         </nav>
     </header>
@@ -44,7 +46,7 @@
 
                 <div class="actions">
                     <a class="button" href="#menu">Explore the Menu</a>
-                    <a class="button outline" href="#order">Try a Demo Order</a>
+                    <a class="button outline" href="#order">View Cart</a>
                 </div>
 
                 <p class="small muted">
@@ -62,9 +64,9 @@
         </section>
 
         <!-- Menu -->
-        <section id="menu" class="section container" aria-labelledby="menu-title">
+        <section id="menu" class="section container">
             <p class="eyebrow">The Menu</p>
-            <h2 id="menu-title">Weekend Favorites</h2>
+            <h2>Weekend Favorites</h2>
 
             <p class="muted section-description">
                 Four little reasons to make your day sweeter.
@@ -79,10 +81,15 @@
 
                     <div class="card-bottom">
                         <strong>¥550</strong>
-                        <a class="select-link" href="#order"
-                           data-item="matcha" aria-label="Choose Matcha Latte">
-                            Choose →
-                        </a>
+
+                        <button class="button outline add-to-cart"
+                                type="button"
+                                data-name="Matcha Latte"
+                                data-price="550"
+                                aria-label="Add Matcha Latte to cart"
+                                disabled>
+                            Add to Cart
+                        </button>
                     </div>
                 </article>
 
@@ -93,10 +100,15 @@
 
                     <div class="card-bottom">
                         <strong>¥450</strong>
-                        <a class="select-link" href="#order"
-                           data-item="coffee" aria-label="Choose Iced Coffee">
-                            Choose →
-                        </a>
+
+                        <button class="button outline add-to-cart"
+                                type="button"
+                                data-name="Iced Coffee"
+                                data-price="450"
+                                aria-label="Add Iced Coffee to cart"
+                                disabled>
+                            Add to Cart
+                        </button>
                     </div>
                 </article>
 
@@ -107,10 +119,15 @@
 
                     <div class="card-bottom">
                         <strong>¥750</strong>
-                        <a class="select-link" href="#order"
-                           data-item="waffle" aria-label="Choose Strawberry Waffle">
-                            Choose →
-                        </a>
+
+                        <button class="button outline add-to-cart"
+                                type="button"
+                                data-name="Strawberry Waffle"
+                                data-price="750"
+                                aria-label="Add Strawberry Waffle to cart"
+                                disabled>
+                            Add to Cart
+                        </button>
                     </div>
                 </article>
 
@@ -121,20 +138,34 @@
 
                     <div class="card-bottom">
                         <strong>¥650</strong>
-                        <a class="select-link" href="#order"
-                           data-item="sandwich" aria-label="Choose Egg Sandwich">
-                            Choose →
-                        </a>
+
+                        <button class="button outline add-to-cart"
+                                type="button"
+                                data-name="Egg Sandwich"
+                                data-price="650"
+                                aria-label="Add Egg Sandwich to cart"
+                                disabled>
+                            Add to Cart
+                        </button>
                     </div>
                 </article>
             </div>
+
+            <div class="menu-actions">
+                <p id="cart-status" role="status">Your cart is empty.</p>
+                <a href="#order" class="button">View Cart</a>
+            </div>
+
+            <noscript>
+                <p>Please enable JavaScript to use the shopping cart.</p>
+            </noscript>
         </section>
 
         <!-- About the café -->
-        <section id="about" class="container section story" aria-labelledby="about-title">
+        <section id="about" class="container section story">
             <div>
                 <p class="eyebrow">Our Story</p>
-                <h2 id="about-title">A place to slow down.</h2>
+                <h2>A place to slow down.</h2>
             </div>
 
             <p>
@@ -146,21 +177,22 @@
             </p>
         </section>
 
-        <!-- Order section -->
-        <section id="order" class="container section order-layout" aria-labelledby="order-title">
+        <!-- Shopping cart and order form -->
+        <section id="order" class="container section order-layout">
             <div>
                 <p class="eyebrow">Interactive Demo</p>
-                <h2 id="order-title">Make it your moment.</h2>
+                <h2>Make it your moment.</h2>
 
                 <p class="muted">
-                    Choose your favorite item and quantity to see
-                    the total price automatically.
+                    Add your favorite food and drinks to the cart
+                    and preview your order.
                 </p>
 
                 <ol class="steps">
-                    <li>Choose an item from the menu.</li>
-                    <li>Enter a sample name and quantity.</li>
-                    <li>Preview your order confirmation.</li>
+                    <li>Add items from the menu.</li>
+                    <li>Adjust quantities in your cart.</li>
+                    <li>Enter a sample name.</li>
+                    <li>Preview your demo order.</li>
                 </ol>
 
                 <p class="notice">
@@ -171,52 +203,44 @@
             </div>
 
             <form id="order-form" class="order-form">
+                <h3>Your Cart</h3>
+
+                <p id="empty-cart" class="muted">
+                    Your cart is currently empty.
+                </p>
+
+                <ul id="cart-items" class="cart-items"></ul>
+
+                <div class="order-total">
+                    <span>Total Price</span>
+                    <output id="total-price" aria-live="polite">¥0</output>
+                </div>
+
+                <button id="clear-cart"
+                        class="button outline"
+                        type="button"
+                        disabled>
+                    Clear Cart
+                </button>
+
                 <label for="customer-name">Your Name</label>
+
                 <input type="text"
                        id="customer-name"
                        placeholder="e.g. Kai"
                        maxlength="60"
                        required>
 
-                <label for="menu-item">Menu Item</label>
-                <select id="menu-item" required>
-                    <option value="matcha" data-price="550">
-                        Matcha Latte — ¥550
-                    </option>
-                    <option value="coffee" data-price="450">
-                        Iced Coffee — ¥450
-                    </option>
-                    <option value="waffle" data-price="750">
-                        Strawberry Waffle — ¥750
-                    </option>
-                    <option value="sandwich" data-price="650">
-                        Egg Sandwich — ¥650
-                    </option>
-                </select>
-
-                <label for="quantity">Quantity (1–10)</label>
-                <input type="number"
-                       id="quantity"
-                       min="1"
-                       max="10"
-                       step="1"
-                       value="1"
-                       required>
-
-                <div class="order-total">
-                    <span>Estimated Total</span>
-                    <output id="total-price" for="menu-item quantity" aria-live="polite">¥550</output>
-                </div>
-
-                <button id="submit-order" class="button" type="submit" disabled>
+                <button id="submit-order"
+                        class="button"
+                        type="submit"
+                        disabled>
                     Preview Demo Order
                 </button>
 
-                <noscript>
-                    <p>Enable JavaScript to use the ordering demo.</p>
-                </noscript>
-
-                <p id="order-message" class="order-message" role="status"></p>
+                <p id="order-message"
+                   class="order-message"
+                   role="status"></p>
             </form>
         </section>
     </main>
