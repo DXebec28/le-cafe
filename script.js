@@ -1,64 +1,211 @@
-// Get the form elements
+const addButtons = document.querySelectorAll(".add-to-cart");
+const cartItems = document.getElementById("cart-items");
+const cartCount = document.getElementById("cart-count");
+const cartStatus = document.getElementById("cart-status");
+const emptyCart = document.getElementById("empty-cart");
+const totalPrice = document.getElementById("total-price");
+const clearButton = document.getElementById("clear-cart");
 const orderForm = document.getElementById("order-form");
 const customerName = document.getElementById("customer-name");
-const menuItem = document.getElementById("menu-item");
-const quantity = document.getElementById("quantity");
-const totalPrice = document.getElementById("total-price");
 const orderMessage = document.getElementById("order-message");
 const submitButton = document.getElementById("submit-order");
 
-const menuLinks = document.querySelectorAll(".select-link");
+let cart = [];
 
-// Calculate the total price
-function calculateTotal() {
-    const selectedItem = menuItem.options[menuItem.selectedIndex];
-    const price = Number(selectedItem.dataset.price);
-    const amount = Number(quantity.value);
-
-    return price * amount;
-}
-
-// Display the price in Japanese yen
+// Format prices in Japanese yen
 function formatPrice(price) {
     return "¥" + price.toLocaleString("en-US");
 }
 
-// Update the total when the item or quantity changes
-function updateTotal() {
-    orderMessage.textContent = "";
+// Add a product or increase its quantity
+function addToCart(name, price) {
+    const existingItem = cart.find(function(item) {
+        return item.name === name;
+    });
 
-    if (!quantity.checkValidity()) {
-        totalPrice.textContent = "—";
-        return;
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
     }
 
-    const total = calculateTotal();
-    totalPrice.textContent = formatPrice(total);
+    renderCart();
 }
 
-// Select an item directly from the menu
-menuLinks.forEach(function(link) {
-    link.addEventListener("click", function() {
-        menuItem.value = link.dataset.item;
-        updateTotal();
+// Change the quantity of a product
+function changeQuantity(item, amount) {
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeItem(item);
+    } else {
+        renderCart();
+    }
+}
+
+// Remove an item from the cart
+function removeItem(item) {
+    const index = cart.indexOf(item);
+
+    if (index !== -1) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+}
+
+// Calculate the total price
+function calculateTotal() {
+    let total = 0;
+
+    cart.forEach(function(item) {
+        total += item.price * item.quantity;
     });
+
+    return total;
+}
+
+// Create a button for the cart controls
+function createButton(text, label, action) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = text;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", action);
+
+    return button;
+}
+
+// Display the current cart
+function renderCart() {
+    cartItems.innerHTML = "";
+    orderMessage.textContent = "";
+
+    let itemCount = 0;
+
+    cart.forEach(function(item) {
+        itemCount += item.quantity;
+
+        const row = document.createElement("li");
+        row.className = "cart-item";
+
+        const name = document.createElement("h4");
+        name.textContent = item.name;
+
+        const details = document.createElement("div");
+        details.className = "cart-item-details";
+
+        const price = document.createElement("p");
+        price.textContent =
+            formatPrice(item.price) + " × " + item.quantity;
+
+        const subtotal = document.createElement("strong");
+        subtotal.className = "cart-subtotal";
+        subtotal.textContent =
+            formatPrice(item.price * item.quantity);
+
+        details.append(price, subtotal);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-controls";
+
+        const decreaseButton = createButton(
+            "−",
+            "Decrease " + item.name,
+            function() {
+                changeQuantity(item, -1);
+            }
+        );
+
+        const quantity = document.createElement("span");
+        quantity.textContent = item.quantity;
+
+        const increaseButton = createButton(
+            "+",
+            "Increase " + item.name,
+            function() {
+                changeQuantity(item, 1);
+            }
+        );
+
+        const removeButton = createButton(
+            "Remove",
+            "Remove " + item.name,
+            function() {
+                removeItem(item);
+            }
+        );
+
+        removeButton.className = "remove-button";
+
+        controls.append(
+            decreaseButton,
+            quantity,
+            increaseButton,
+            removeButton
+        );
+
+        row.append(name, details, controls);
+        cartItems.appendChild(row);
+    });
+
+    const total = calculateTotal();
+
+    totalPrice.textContent = formatPrice(total);
+    cartCount.textContent = itemCount;
+
+    if (cart.length === 0) {
+        emptyCart.hidden = false;
+        cartStatus.textContent = "Your cart is empty.";
+        submitButton.disabled = true;
+        clearButton.disabled = true;
+    } else {
+        emptyCart.hidden = true;
+        cartStatus.textContent =
+            itemCount + " item(s) in cart · " + formatPrice(total);
+
+        submitButton.disabled = false;
+        clearButton.disabled = false;
+    }
+}
+
+// Add products from the menu
+addButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        addToCart(name, price);
+    });
+
+    button.disabled = false;
 });
 
-// Listen for changes in the order form
-menuItem.addEventListener("change", updateTotal);
-quantity.addEventListener("input", updateTotal);
+// Clear all products
+clearButton.addEventListener("click", function() {
+    cart = [];
+    renderCart();
+});
 
 customerName.addEventListener("input", function() {
     orderMessage.textContent = "";
 });
 
-// Handle the demo order
+// Preview the demo order
 orderForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = customerName.value.trim();
-    const amount = Number(quantity.value);
-    const selectedItem = menuItem.options[menuItem.selectedIndex];
+
+    if (cart.length === 0) {
+        orderMessage.textContent = "Please add something to your cart.";
+        return;
+    }
 
     if (name === "") {
         orderMessage.textContent = "Please enter a sample name.";
@@ -66,20 +213,11 @@ orderForm.addEventListener("submit", function(event) {
         return;
     }
 
-    if (!quantity.checkValidity()) {
-        orderMessage.textContent = "Please enter a quantity from 1 to 10.";
-        quantity.focus();
-        return;
-    }
-
-    const itemName = selectedItem.textContent.trim().split(" — ")[0];
     const total = calculateTotal();
 
     orderMessage.textContent =
-        `Thank you, ${name}! Your demo order: ${amount} × ${itemName}. ` +
-        `Total: ${formatPrice(total)}. No real order has been placed.`;
+        "Thank you, " + name + "! Your demo order total is " +
+        formatPrice(total) + ". No real order has been placed.";
 });
 
-// Initialize the order form
-updateTotal();
-submitButton.disabled = false;
+renderCart();
