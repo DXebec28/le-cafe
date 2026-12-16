@@ -1,63 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Le Café is a fictional café website and interactive order demo built by Phyo Hein Kyaw (Kai).">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Café is a fictional café website built by Phyo Hein Kyaw (Kai).">
 
     <title>Le Café | Slow Mornings, Good Coffee</title>
 
     <link rel="stylesheet" href="style.css">
-
     <script src="script.js" defer></script>
 </head>
 
 <body>
-
-    <!-- Header and Navigation -->
-
+    <!-- Header and navigation -->
     <header class="header">
-
         <nav class="container navbar" aria-label="Main navigation">
-
-            <a class="logo" href="#home">
-                Le Café<span>.</span>
-            </a>
+            <a class="logo" href="#home">Le Café<span>.</span></a>
 
             <div class="nav-links">
-
                 <a href="#menu">Menu</a>
-
                 <a href="#about">Our Story</a>
-
-                <a href="#order" class="nav-order">
-                    Try an Order
-                </a>
-
+                <a href="#order" class="nav-order">Try an Order</a>
             </div>
-
         </nav>
-
     </header>
 
-
     <main id="home">
-
-        <!-- Hero Section -->
-
-        <section class="container hero"
-                 aria-labelledby="hero-title">
-
+        <!-- Hero section -->
+        <section class="container hero" aria-labelledby="hero-title">
             <div>
-
-                <p class="eyebrow">
-                    A little taste of the weekend
-                </p>
+                <p class="eyebrow">A little taste of the weekend</p>
 
                 <h1 id="hero-title">
                     Slow mornings.<br>
@@ -71,49 +43,28 @@
                 </p>
 
                 <div class="actions">
-
-                    <a class="button" href="#menu">
-                        Explore the Menu
-                    </a>
-
-                    <a class="button outline" href="#order">
-                        Try a Demo Order
-                    </a>
-
+                    <a class="button" href="#menu">Explore the Menu</a>
+                    <a class="button outline" href="#order">Try a Demo Order</a>
                 </div>
 
                 <p class="small muted">
                     A fictional café concept · Web development project
                 </p>
-
             </div>
 
             <figure class="hero-photo">
-
                 <img src="Image/kai-weekend-cafe.png"
                      alt="A cozy table filled with fresh café favorites"
                      fetchpriority="high">
 
-                <figcaption>
-                    Good things take a little time.
-                </figcaption>
-
+                <figcaption>Good things take a little time.</figcaption>
             </figure>
-
         </section>
 
-
-        <!-- Menu Section -->
-
-        <section id="menu"
-                 class="section container"
-                 aria-labelledby="menu-title">
-
+        <!-- Menu -->
+        <section id="menu" class="section container" aria-labelledby="menu-title">
             <p class="eyebrow">The Menu</p>
-
-            <h2 id="menu-title">
-                Weekend Favorites
-            </h2>
+            <h2 id="menu-title">Weekend Favorites</h2>
 
             <p class="muted section-description">
                 Four little reasons to make your day sweeter.
@@ -121,357 +72,170 @@
             </p>
 
             <div class="menu-grid">
-
-
-                <!-- Matcha Latte -->
-
                 <article class="menu-card">
-
                     <p class="category">Drinks / 01</p>
-
                     <h3>Matcha Latte</h3>
-
-                    <p>
-                        Smooth Japanese matcha with creamy milk.
-                    </p>
+                    <p>Smooth Japanese matcha with creamy milk.</p>
 
                     <div class="card-bottom">
-
                         <strong>¥550</strong>
-
-                        <a class="select-link"
-                           href="#order"
-                           data-item="matcha"
-                           aria-label="Choose Matcha Latte">
-
-                            Choose
-                            <span aria-hidden="true">→</span>
-
+                        <a class="select-link" href="#order"
+                           data-item="matcha" aria-label="Choose Matcha Latte">
+                            Choose →
                         </a>
-
                     </div>
-
                 </article>
 
-
-                <!-- Iced Coffee -->
-
                 <article class="menu-card">
-
                     <p class="category">Drinks / 02</p>
-
                     <h3>Iced Coffee</h3>
-
-                    <p>
-                        Slow-brewed coffee served over ice.
-                    </p>
+                    <p>Slow-brewed coffee served over ice.</p>
 
                     <div class="card-bottom">
-
                         <strong>¥450</strong>
-
-                        <a class="select-link"
-                           href="#order"
-                           data-item="coffee"
-                           aria-label="Choose Iced Coffee">
-
-                            Choose
-                            <span aria-hidden="true">→</span>
-
+                        <a class="select-link" href="#order"
+                           data-item="coffee" aria-label="Choose Iced Coffee">
+                            Choose →
                         </a>
-
                     </div>
-
                 </article>
 
-
-                <!-- Strawberry Waffle -->
-
                 <article class="menu-card">
-
                     <p class="category">Sweet / 03</p>
-
                     <h3>Strawberry Waffle</h3>
-
-                    <p>
-                        Golden waffle with strawberries and cream.
-                    </p>
+                    <p>Golden waffle with strawberries and cream.</p>
 
                     <div class="card-bottom">
-
                         <strong>¥750</strong>
-
-                        <a class="select-link"
-                           href="#order"
-                           data-item="waffle"
-                           aria-label="Choose Strawberry Waffle">
-
-                            Choose
-                            <span aria-hidden="true">→</span>
-
+                        <a class="select-link" href="#order"
+                           data-item="waffle" aria-label="Choose Strawberry Waffle">
+                            Choose →
                         </a>
-
                     </div>
-
                 </article>
-
-
-                <!-- Egg Sandwich -->
 
                 <article class="menu-card">
-
                     <p class="category">Savory / 04</p>
-
                     <h3>Egg Sandwich</h3>
-
-                    <p>
-                        Soft bread filled with creamy seasoned egg.
-                    </p>
+                    <p>Soft bread filled with creamy seasoned egg.</p>
 
                     <div class="card-bottom">
-
                         <strong>¥650</strong>
-
-                        <a class="select-link"
-                           href="#order"
-                           data-item="sandwich"
-                           aria-label="Choose Egg Sandwich">
-
-                            Choose
-                            <span aria-hidden="true">→</span>
-
+                        <a class="select-link" href="#order"
+                           data-item="sandwich" aria-label="Choose Egg Sandwich">
+                            Choose →
                         </a>
-
                     </div>
-
                 </article>
-
             </div>
-
         </section>
 
-
-        <!-- About Section -->
-
-        <section id="about"
-                 class="container section story"
-                 aria-labelledby="about-title">
-
+        <!-- About the café -->
+        <section id="about" class="container section story" aria-labelledby="about-title">
             <div>
-
                 <p class="eyebrow">Our Story</p>
-
-                <h2 id="about-title">
-                    A place to slow down.
-                </h2>
-
+                <h2 id="about-title">A place to slow down.</h2>
             </div>
 
             <p>
-                Le Café is a fictional neighborhood café concept
-                built around comforting food, thoughtful drinks
-                and unhurried moments.
+                Le Café is a fictional neighborhood café inspired by
+                comforting food, good coffee and relaxing moments.
 
-                This website explores how a small business
-                can share its menu and provide a simple,
-                inviting digital experience.
+                This website is a personal project created to practise
+                business website design and interactive web development.
             </p>
-
         </section>
 
-
-        <!-- Order Section -->
-
-        <section id="order"
-                 class="container section order-layout"
-                 aria-labelledby="order-title">
-
+        <!-- Order section -->
+        <section id="order" class="container section order-layout" aria-labelledby="order-title">
             <div>
-
                 <p class="eyebrow">Interactive Demo</p>
-
-                <h2 id="order-title">
-                    Make it your moment.
-                </h2>
+                <h2 id="order-title">Make it your moment.</h2>
 
                 <p class="muted">
-                    Try the order experience: choose an item,
-                    enter a quantity and see the total
-                    update instantly.
+                    Choose your favorite item and quantity to see
+                    the total price automatically.
                 </p>
 
                 <ol class="steps">
-
-                    <li>
-                        Pick a menu favorite.
-                    </li>
-
-                    <li>
-                        Choose a quantity and enter a name.
-                    </li>
-
-                    <li>
-                        Preview your order confirmation.
-                    </li>
-
+                    <li>Choose an item from the menu.</li>
+                    <li>Enter a sample name and quantity.</li>
+                    <li>Preview your order confirmation.</li>
                 </ol>
 
                 <p class="notice">
-                    Portfolio demo only. No real orders,
-                    payments or customer information are
-                    sent or stored. Use a sample name.
+                    This is a portfolio demo only.
+                    No real orders or payments are processed,
+                    and customer information is not sent or stored.
                 </p>
-
             </div>
 
-
-            <!-- Order Form -->
-
             <form id="order-form" class="order-form">
-
-                <label for="customer-name">
-                    Your Name
-                </label>
-
-                <input id="customer-name"
-                       type="text"
+                <label for="customer-name">Your Name</label>
+                <input type="text"
+                       id="customer-name"
                        placeholder="e.g. Kai"
                        maxlength="60"
                        required>
 
-
-                <label for="menu-item">
-                    Menu Item
-                </label>
-
+                <label for="menu-item">Menu Item</label>
                 <select id="menu-item" required>
-
                     <option value="matcha" data-price="550">
                         Matcha Latte — ¥550
                     </option>
-
                     <option value="coffee" data-price="450">
                         Iced Coffee — ¥450
                     </option>
-
                     <option value="waffle" data-price="750">
                         Strawberry Waffle — ¥750
                     </option>
-
                     <option value="sandwich" data-price="650">
                         Egg Sandwich — ¥650
                     </option>
-
                 </select>
 
-
-                <label for="quantity">
-                    Quantity (1–10)
-                </label>
-
-                <input id="quantity"
-                       type="number"
+                <label for="quantity">Quantity (1–10)</label>
+                <input type="number"
+                       id="quantity"
                        min="1"
                        max="10"
                        step="1"
                        value="1"
                        required>
 
-
-                <!-- Total Price -->
-
                 <div class="order-total">
-
                     <span>Estimated Total</span>
-
-                    <output id="total-price"
-                            for="menu-item quantity"
-                            aria-live="polite">
-
-                        ¥550
-
-                    </output>
-
+                    <output id="total-price" for="menu-item quantity" aria-live="polite">¥550</output>
                 </div>
 
-
-                <!-- Submit Button -->
-
-                <button id="submit-order"
-                        class="button"
-                        type="submit"
-                        disabled>
-
+                <button id="submit-order" class="button" type="submit" disabled>
                     Preview Demo Order
-
                 </button>
 
-
                 <noscript>
-
-                    <p>
-                        Enable JavaScript to use
-                        the interactive demo.
-                    </p>
-
+                    <p>Enable JavaScript to use the ordering demo.</p>
                 </noscript>
 
-
-                <!-- Order Confirmation -->
-
-                <p id="order-message"
-                   class="order-message"
-                   role="status"
-                   aria-live="polite">
-                </p>
-
+                <p id="order-message" class="order-message" role="status"></p>
             </form>
-
         </section>
-
     </main>
 
-
     <!-- Footer -->
-
     <footer class="footer">
-
         <div class="container footer-content">
-
             <div>
-
-                <a class="logo" href="#home">
-                    Le Café<span>.</span>
-                </a>
-
-                <p class="small muted">
-                    Fictional café · Front-end portfolio project
-                </p>
-
+                <a class="logo" href="#home">Le Café<span>.</span></a>
+                <p class="small muted">Fictional café · Portfolio project</p>
             </div>
 
             <div>
-
-                <p>
-                    Built by Phyo Hein Kyaw (Kai).
-                </p>
-
-                <a href="https://dxebec28.github.io/">
-                    Developer Portfolio
-                </a>
-
+                <p>Built by Phyo Hein Kyaw (Kai).</p>
+                <a href="https://dxebec28.github.io/">Developer Portfolio</a>
                 ·
-
-                <a href="https://github.com/DXebec28/le-cafe">
-                    Source Code
-                </a>
-
+                <a href="https://github.com/DXebec28/le-cafe">Source Code</a>
             </div>
-
         </div>
-
     </footer>
-
 </body>
-
 </html>
